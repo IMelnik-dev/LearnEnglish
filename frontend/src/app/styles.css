@@ -1,0 +1,76 @@
+:root {
+  color-scheme: dark;
+  --bg: #090c0e;
+  --glow: #142423;
+  --panel: #151a1d;
+  --field: #0e1215;
+  --line: #2b3336;
+  --text: #f0f5f4;
+  --muted: #a7b6ba;
+  --accent: #90e2c4;
+  --button: #90e2c4;
+  --ink: #0b3027;
+  --warning: #ffbf89;
+  --gold: #f5ca7f;
+  --zenith: #142437;
+  --horizon: #437074;
+  --sun: #fff3cc;
+  --ridge: #305258;
+  --hill: #234449;
+  --forest: #163438;
+  --near: #0e262b;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f4f6f3;
+  --glow: #dceddf;
+  --panel: #fff;
+  --field: #fafcfb;
+  --line: #d8e2de;
+  --text: #162f2b;
+  --muted: #516861;
+  --accent: #126552;
+  --button: #176957;
+  --ink: #fff;
+  --warning: #a1420c;
+  --gold: #986009;
+  --zenith: #c3e3e3;
+  --horizon: #ffedc7;
+  --sun: #fffcec;
+  --ridge: #a1c7bb;
+  --hill: #78aba0;
+  --forest: #47887e;
+  --near: #30665f;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 30%, var(--glow), transparent 68%), var(--bg);
+  color: var(--text);
+  font: 500 16px/1.5 'Manrope Variable', sans-serif;
+}
+button, input { font: inherit; color: inherit }
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+button:disabled { cursor: default }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.theme {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 30px;
+  color: var(--muted);
+  gap: 2px;
+}
+.theme svg { width: 34px; height: 34px; padding: 8px; border-radius: 50% }
+:root:not([data-theme=light]) .theme svg:last-child,
+[data-theme=light] .theme svg:first-child { background: var(--button); color: var(--ink) }
+@media (prefers-reduced-motion: no-preference) {
+  button, .theme svg, input { transition: background-color .18s, border-color .18s, color .18s, box-shadow .18s }
+}

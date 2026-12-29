@@ -1,0 +1,118 @@
+header, footer, .brand, .score, .direction, button, output {
+  display: flex;
+  align-items: center;
+}
+header, footer { justify-content: space-between }
+header {
+  margin: auto;
+  width: min(91%, 1140px);
+  padding: 24px 0;
+  gap: 24px;
+}
+.brand { font-size: 21px; font-weight: 800; letter-spacing: -.8px; gap: 10px }
+.chameleon { width: 58px; height: auto; --scales: #a7ef89; --tail: #53cbae }
+[data-theme=light] .chameleon { --scales: #91d959; --tail: #17836a }
+.score { margin-left: auto; font-size: 14px; color: var(--muted); gap: 8px }
+.score svg { color: var(--gold) }
+.score b { color: var(--text); font-size: 16px }
+main { width: min(92%, 620px); margin: clamp(8px, 4vh, 60px) auto 0; padding-bottom: 36px }
+h1 { margin: 0 0 22px; text-align: center; font-size: 30px; letter-spacing: -1px }
+.levels {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  margin-bottom: 18px;
+}
+.levels button { justify-content: center; padding: 9px 0; border-radius: 12px; color: var(--muted) }
+.levels button:hover:enabled { color: var(--text); background: var(--line) }
+.levels button[aria-pressed=true] { background: var(--button); color: var(--ink) }
+form {
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 54px #07141212;
+}
+.prompt {
+  padding: 44px 24px 64px;
+  position: relative;
+  text-align: center;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.landscape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+[data-theme=light] .stars { display: none }
+.direction { justify-content: center; font-size: 14px; font-weight: 650; gap: 10px; color: #d4e6ed }
+[data-theme=light] .direction { color: #335650 }
+h2 {
+  margin: 10px auto 0;
+  --word-size: clamp(34px, 7vw, 54px);
+  max-width: 90%;
+  min-height: calc(1.35 * var(--word-size));
+  display: grid;
+  align-items: center;
+  letter-spacing: -.035em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.controls { padding: 28px 36px 22px }
+label { font-size: 15px; font-weight: 700 }
+input {
+  border-radius: 14px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 15px 18px;
+  width: 100%;
+  margin-top: 9px;
+  font-size: 18px;
+  caret-color: var(--accent);
+}
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent) }
+input::placeholder { color: var(--muted); font-size: 16px }
+input[data-status=wrong], input[data-status=typo] { border-color: var(--warning) }
+output { min-height: 56px; padding: 8px 0; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; gap: 8px }
+output svg { width: 18px; flex-shrink: 0 }
+.typo, .wrong { color: var(--warning) }
+.correct, .shown { color: var(--accent) }
+.primary {
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--button);
+  color: var(--ink);
+  justify-content: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.primary:hover:enabled { background: color-mix(in srgb, var(--button) 88%, var(--text)) }
+.primary:disabled { opacity: .76 }
+footer { margin-top: 14px; font-size: 14px; color: var(--muted); flex-wrap: wrap }
+footer button { gap: 8px; min-height: 44px }
+footer button:hover:enabled { color: var(--accent) }
+footer button:disabled { opacity: .55 }
+@media (max-width: 560px) {
+  header { gap: 14px; padding: 18px 0 }
+  .brand { font-size: 17px; gap: 7px }
+  .chameleon { width: 43px }
+  .score span { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .score { gap: 5px }
+  h1 { font-size: 24px; margin-bottom: 16px }
+  .levels { gap: 2px; margin-bottom: 14px }
+  .prompt { padding: 34px 12px 50px }
+  .landscape { width: 118%; left: -9% }
+  .controls { padding: 22px 18px 12px }
+  footer { font-size: 13px }
+  footer button { gap: 4px }
+  main { margin-top: 12px }
+  input::placeholder { font-size: 15px }
+}
+@media (max-height: 800px) {
+  header { padding: 12px 0 }
+  main { margin-top: 6px; padding-bottom: 12px }
+  .prompt { padding-block: 28px 42px }
+  h1 { margin-bottom: 12px }
+}
