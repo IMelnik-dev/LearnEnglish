@@ -2,7 +2,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from src.domain.dtos.word.word import Level, WordDTO
+from src.domain.dtos.word.word import Level, WordDTO, WordStatsDTO
 from src.domain.exception.base import DuplicateWord
 from src.infrastructure.db.table.word import WordTable
 
@@ -27,11 +27,27 @@ class WordRepository:
             query = query.order_by(WordTable.id == previous)
         return await self._one(query.order_by(WordTable.learned, func.random()).limit(1))
 
-    async def mark_learned(self, word_id: int) -> None:
-        async with self.engine.begin() as connection:
-            await connection.execute(
-                update(WordTable).where(WordTable.id == word_id, ~WordTable.learned).values(learned=True)
+    async def record_attempt(self, word_id: int, correct: bool) -> None:
+        first = WordTable.first_correct
+        query = update(WordTable).where(WordTable.id == word_id)
+        if correct:
+            query = query.where(~WordTable.solved).values(
+                learned=True, solved=True, first_correct=func.coalesce(first, True)
             )
+        else:
+            query = query.where(first.is_(None)).values(first_correct=False)
+        async with self.engine.begin() as connection:
+            await connection.execute(query)
+
+    async def stats(self) -> WordStatsDTO:
+        first = WordTable.first_correct
+        query = select(
+            func.count(first),
+            func.count().filter(first.is_(True)),
+            func.count().filter(WordTable.solved),
+        )
+        async with self.engine.connect() as connection:
+            return WordStatsDTO(*(await connection.execute(query)).one())
 
     async def add(self, russian: str, english: str) -> WordDTO:
         query = (

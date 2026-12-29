@@ -10,7 +10,24 @@ class FeedbackDTO:
 
 
 @dataclass(frozen=True)
+class WordFeedbackDTO(FeedbackDTO):
+    ipa: str | None
+
+
+@dataclass(frozen=True)
 class WordDTO:
     id: int
     russian: str
     english: str
+    ipa: str | None = None
+
+
+@dataclass(frozen=True)
+class StatsDTO:
+    total: int
+    correct: int
+
+
+@dataclass(frozen=True)
+class WordStatsDTO(StatsDTO):
+    solved: int

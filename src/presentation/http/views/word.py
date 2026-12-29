@@ -2,9 +2,9 @@ from typing import Annotated
 
 from fastapi import APIRouter, Path, Query
 
-from src.domain.dtos.word.word import FeedbackDTO, Level, WordDTO
+from src.domain.dtos.word.word import Level, WordDTO, WordFeedbackDTO, WordStatsDTO
 from src.presentation.http.dependencies.word import Service
-from src.presentation.http.schemas.word import Answer, Attempt, NewWord, Question
+from src.presentation.http.schemas.word import Answer, Attempt, NewWord, Question, WordAnswer
 
 router = APIRouter(prefix="/words", tags=["Слова"])
 WordId = Annotated[int, Path(gt=0, le=2147483647)]
@@ -21,11 +21,21 @@ async def random_word(
 
 
 @router.post("/{word_id}/check")
-async def check(word_id: WordId, attempt: Attempt, words: Service) -> FeedbackDTO:
+async def check(word_id: WordId, attempt: Attempt, words: Service) -> WordFeedbackDTO:
     return await words.check(word_id, attempt.answer)
 
 
-@router.get("/{word_id}/answer", response_model=Answer)
+@router.get("/stats")
+async def stats(words: Service) -> WordStatsDTO:
+    return await words.stats()
+
+
+@router.post("/{word_id}/answer", response_model=WordAnswer)
+async def reveal(word_id: WordId, words: Service) -> WordDTO:
+    return await words.reveal(word_id)
+
+
+@router.get("/{word_id}/answer", response_model=WordAnswer)
 async def answer(word_id: WordId, words: Service) -> WordDTO:
     return await words.get(word_id)
 

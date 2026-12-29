@@ -14,6 +14,13 @@ from src.infrastructure.db.table.word import WordTable
 class Vocabulary:
     def __init__(self, engine: AsyncEngine):
         self.engine = engine
+        self.ipa = dict(
+            line.split("\t") for line in Path(__file__).with_name("ipa.tsv").read_text(encoding="utf-8").splitlines()
+        )
+        self.meanings = {}
+        for line in Path(__file__).with_name("meanings.tsv").read_text(encoding="utf-8").splitlines():
+            english, russian, prompt = line.split("\t")
+            self.meanings[english, russian] = prompt
         self.catalog = defaultdict(list)
         for line in Path(__file__).with_name("catalog.tsv").read_text(encoding="utf-8").splitlines():
             level, ru, en = line.split("\t")

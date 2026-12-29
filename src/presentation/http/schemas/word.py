@@ -22,3 +22,7 @@ class NewWord(BaseModel):
 
 class Answer(Question):
     english: str
+
+
+class WordAnswer(Answer):
+    ipa: str | None

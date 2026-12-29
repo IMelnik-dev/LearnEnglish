@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     db_password: SecretStr
     db_host: str = "127.0.0.1"
     db_port: int = 55432
+    tutor_url: str = ""
     translate_url: str = ""
     translate_api_key: SecretStr = SecretStr("")
 
